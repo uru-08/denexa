@@ -53,7 +53,7 @@ html[data-store-theme="carro-kechu-carmelo"] #welcomeScreen{
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="css/app.css?v=202">
+  <link rel="stylesheet" href="css/app.css?v=203">
 <style>
     html,
     body {
@@ -3721,7 +3721,7 @@ html[data-store-theme="carro-kechu-carmelo"] .kechu172-denexa-bottom{
 <link rel="stylesheet" href="css/kechu-mobile-future.css?v=184">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
 <link rel="stylesheet" href="css/kechu-cover.css?v=245">
-<link rel="stylesheet" href="css/kechu-menu.css?v=247">
+<link rel="stylesheet" href="css/kechu-menu.css?v=248">
 <link rel="stylesheet" href="css/kechu-craft-preview.css?v=2">
 
 
@@ -3984,8 +3984,86 @@ html[data-store-theme="carro-kechu-carmelo"] .product-card .promo-old-price {
 </style>
 
 
-<style id="kechu-text-visibility-fix-v1">
-/* CARRO KECHU: contraste alto y uniforme para opciones, detalles y descripciones. */
+<style id="kechu-text-visibility-fix-v2">
+/* CARRO KECHU — contraste real en carta y ventana de personalización */
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-card,
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-info {
+  background:#171717 !important;
+  color:#FFFFFF !important;
+}
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-info h4,
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-name {
+  color:#FFD400 !important;
+  -webkit-text-fill-color:#FFD400 !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-description,
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-description *,
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-info p {
+  color:#F5F5F5 !important;
+  -webkit-text-fill-color:#F5F5F5 !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-price,
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-price *,
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-info [class*="price"],
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-info [class*="price"] * {
+  color:#FFD400 !important;
+  -webkit-text-fill-color:#FFD400 !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  background:transparent !important;
+}
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-price::after {
+  color:#111111 !important;
+  -webkit-text-fill-color:#111111 !important;
+}
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .promo-old-price,
+html[data-store-theme="carro-kechu-carmelo"] body #appShell del,
+html[data-store-theme="carro-kechu-carmelo"] body #appShell s {
+  color:#E5E5E5 !important;
+  -webkit-text-fill-color:#E5E5E5 !important;
+  opacity:1 !important;
+}
+
+/* Ventana del producto: evita texto negro sobre fondo negro */
+html[data-store-theme="carro-kechu-carmelo"] .product-modal,
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-card,
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-content,
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-body,
+html[data-store-theme="carro-kechu-carmelo"] .modal-card {
+  background:#101010 !important;
+  color:#FFFFFF !important;
+}
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-body h2,
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-body h3,
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-body p,
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-body label,
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-body span,
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-description,
+html[data-store-theme="carro-kechu-carmelo"] .modal-card h1,
+html[data-store-theme="carro-kechu-carmelo"] .modal-card h2,
+html[data-store-theme="carro-kechu-carmelo"] .modal-card h3,
+html[data-store-theme="carro-kechu-carmelo"] .modal-card p,
+html[data-store-theme="carro-kechu-carmelo"] .modal-card label,
+html[data-store-theme="carro-kechu-carmelo"] .modal-card span {
+  color:#FFFFFF !important;
+  -webkit-text-fill-color:#FFFFFF !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+}
+html[data-store-theme="carro-kechu-carmelo"] .product-modal-body h2 {
+  color:#FFD400 !important;
+  -webkit-text-fill-color:#FFD400 !important;
+}
+html[data-store-theme="carro-kechu-carmelo"] .live-price,
+html[data-store-theme="carro-kechu-carmelo"] .live-price * {
+  color:#FFD400 !important;
+  -webkit-text-fill-color:#FFD400 !important;
+  background:#171400 !important;
+}
 html[data-store-theme="carro-kechu-carmelo"] .option-group,
 html[data-store-theme="carro-kechu-carmelo"] .option-group-header,
 html[data-store-theme="carro-kechu-carmelo"] .option-group-header h3,
@@ -3994,86 +4072,31 @@ html[data-store-theme="carro-kechu-carmelo"] .option-group legend {
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
   opacity:1 !important;
-  text-shadow:none !important;
 }
 html[data-store-theme="carro-kechu-carmelo"] .option-row,
 html[data-store-theme="carro-kechu-carmelo"] .option-row *,
-html[data-store-theme="carro-kechu-carmelo"] .option-row label,
-html[data-store-theme="carro-kechu-carmelo"] .option-row span,
-html[data-store-theme="carro-kechu-carmelo"] .option-row strong {
+html[data-store-theme="carro-kechu-carmelo"] .option-copy,
+html[data-store-theme="carro-kechu-carmelo"] .option-copy strong,
+html[data-store-theme="carro-kechu-carmelo"] .option-copy small {
   color:#FFFFFF !important;
   -webkit-text-fill-color:#FFFFFF !important;
   opacity:1 !important;
   text-shadow:none !important;
 }
 html[data-store-theme="carro-kechu-carmelo"] .option-row {
-  background:#171717 !important;
+  background:#1B1B1B !important;
   border:1px solid #666666 !important;
 }
 html[data-store-theme="carro-kechu-carmelo"] .option-row:has(input:checked) {
-  background:#292300 !important;
+  background:#302900 !important;
   border:2px solid #FFD400 !important;
 }
 html[data-store-theme="carro-kechu-carmelo"] .option-row input {
   accent-color:#FFD400 !important;
 }
-html[data-store-theme="carro-kechu-carmelo"] .option-copy,
-html[data-store-theme="carro-kechu-carmelo"] .option-copy strong {
-  color:#FFFFFF !important;
-  -webkit-text-fill-color:#FFFFFF !important;
-  font-weight:850 !important;
-}
-html[data-store-theme="carro-kechu-carmelo"] .option-copy small,
-html[data-store-theme="carro-kechu-carmelo"] .option-row small {
-  color:#E5E5E5 !important;
-  -webkit-text-fill-color:#E5E5E5 !important;
-  opacity:1 !important;
-}
-html[data-store-theme="carro-kechu-carmelo"] .option-row [class*="price"],
-html[data-store-theme="carro-kechu-carmelo"] .option-row .price,
-html[data-store-theme="carro-kechu-carmelo"] .option-row strong.price {
+html[data-store-theme="carro-kechu-carmelo"] .option-row [class*="price"] {
   color:#FFD400 !important;
   -webkit-text-fill-color:#FFD400 !important;
-}
-html[data-store-theme="carro-kechu-carmelo"] .product-description,
-html[data-store-theme="carro-kechu-carmelo"] .product-description *,
-html[data-store-theme="carro-kechu-carmelo"] .product-modal-description,
-html[data-store-theme="carro-kechu-carmelo"] .product-modal-description *,
-html[data-store-theme="carro-kechu-carmelo"] .cart-item-options,
-html[data-store-theme="carro-kechu-carmelo"] .cart-item-options *,
-html[data-store-theme="carro-kechu-carmelo"] .product-info,
-html[data-store-theme="carro-kechu-carmelo"] .product-info * {
-  color:#171717 !important;
-  -webkit-text-fill-color:#171717 !important;
-  opacity:1 !important;
-  text-shadow:none !important;
-}
-html[data-store-theme="carro-kechu-carmelo"] .product-description,
-html[data-store-theme="carro-kechu-carmelo"] .product-modal-description,
-html[data-store-theme="carro-kechu-carmelo"] .cart-item-options {
-  font-weight:650 !important;
-  line-height:1.5 !important;
-}
-html[data-store-theme="carro-kechu-carmelo"] .product-card .product-name,
-html[data-store-theme="carro-kechu-carmelo"] .product-card h3 {
-  color:#111111 !important;
-  -webkit-text-fill-color:#111111 !important;
-  opacity:1 !important;
-}
-html[data-store-theme="carro-kechu-carmelo"] .product-card .product-description {
-  color:#303030 !important;
-  -webkit-text-fill-color:#303030 !important;
-}
-html[data-store-theme="carro-kechu-carmelo"] .product-card .product-price,
-html[data-store-theme="carro-kechu-carmelo"] .product-card .product-price * {
-  color:#FFD400 !important;
-  -webkit-text-fill-color:#FFD400 !important;
-}
-html[data-store-theme="carro-kechu-carmelo"] .modal-card,
-html[data-store-theme="carro-kechu-carmelo"] .modal-card p,
-html[data-store-theme="carro-kechu-carmelo"] .modal-card label,
-html[data-store-theme="carro-kechu-carmelo"] .modal-card small {
-  opacity:1 !important;
 }
 </style>
 
