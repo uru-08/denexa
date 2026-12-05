@@ -302,23 +302,53 @@ html[data-store-theme="carro-kechu-carmelo"] body #appShell #denexaPoweredFooter
   text-underline-offset: 3px;
 }
 
-/* V249 — recuperar el signo + de agregar producto en Carro Kechu.
-   El estilo oscuro anterior dejaba el pseudo-elemento sin contraste. */
-html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-card::after {
-  content: "+" !important;
-  display: grid !important;
-  place-items: center !important;
-  background: linear-gradient(145deg, #fff16b 0%, #ffd400 48%, #ffb800 100%) !important;
-  color: #050505 !important;
-  -webkit-text-fill-color: #050505 !important;
-  -webkit-text-stroke: 0 !important;
-  font-family: Arial, Helvetica, sans-serif !important;
-  font-size: 29px !important;
-  font-weight: 1000 !important;
-  line-height: 1 !important;
-  text-shadow: none !important;
-  border: 2px solid #050505 !important;
-  box-shadow: 0 0 0 3px rgba(255, 212, 0, .18), 0 0 18px rgba(255, 212, 0, .58) !important;
-  opacity: 1 !important;
-  visibility: visible !important;
+/* V250 — el + va dentro del control circular de cada producto,
+   nunca como un elemento suelto en la esquina inferior izquierda. */
+@media (max-width: 899px) {
+  html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-card {
+    position: relative !important;
+  }
+
+  /* El pseudo de la tarjeta solo dibujaba el círculo vacío: se elimina. */
+  html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-card::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Se reutiliza el pseudo-elemento de precio, que es el control + previsto. */
+  html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-info {
+    position: relative !important;
+    padding-bottom: 76px !important;
+  }
+
+  html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-price {
+    position: static !important;
+  }
+
+  html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-price::after {
+    content: "+" !important;
+    display: grid !important;
+    position: absolute !important;
+    right: 14px !important;
+    bottom: 14px !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 54px !important;
+    height: 54px !important;
+    box-sizing: border-box !important;
+    place-items: center !important;
+    border: 2px solid #f6c739 !important;
+    border-radius: 50% !important;
+    background: linear-gradient(145deg, #fff16b 0%, #ffd400 48%, #ffb800 100%) !important;
+    color: #080808 !important;
+    -webkit-text-fill-color: #080808 !important;
+    -webkit-text-stroke: 0 !important;
+    font: 1000 31px/1 Arial, Helvetica, sans-serif !important;
+    text-shadow: none !important;
+    box-shadow: 0 0 0 3px rgba(255, 212, 0, .16), 0 0 18px rgba(255, 212, 0, .58) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+  }
 }
