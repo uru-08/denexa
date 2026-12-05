@@ -301,3 +301,24 @@ html[data-store-theme="carro-kechu-carmelo"] body #appShell #denexaPoweredFooter
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* V249 — recuperar el signo + de agregar producto en Carro Kechu.
+   El estilo oscuro anterior dejaba el pseudo-elemento sin contraste. */
+html[data-store-theme="carro-kechu-carmelo"] body #appShell .product-card::after {
+  content: "+" !important;
+  display: grid !important;
+  place-items: center !important;
+  background: linear-gradient(145deg, #fff16b 0%, #ffd400 48%, #ffb800 100%) !important;
+  color: #050505 !important;
+  -webkit-text-fill-color: #050505 !important;
+  -webkit-text-stroke: 0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 29px !important;
+  font-weight: 1000 !important;
+  line-height: 1 !important;
+  text-shadow: none !important;
+  border: 2px solid #050505 !important;
+  box-shadow: 0 0 0 3px rgba(255, 212, 0, .18), 0 0 18px rgba(255, 212, 0, .58) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
