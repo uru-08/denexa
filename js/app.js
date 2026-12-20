@@ -387,7 +387,7 @@ async function readOrderingStatusFromSupabase() {
       fresh.active ?? business.active;
 
     business.promo_expires_at = fresh.promo_expires_at ?? null;
-    business.promo_active = Boolean(fresh.promo_active && (!fresh.promo_expires_at || Date.now() < Date.parse(fresh.promo_expires_at)));
+    business.promo_active = Boolean(fresh.promo_active && (fresh.promo_rule_type !== "fixed_price" || !fresh.promo_expires_at || Date.now() < Date.parse(fresh.promo_expires_at)));
 
     business.promo_badge =
       fresh.promo_badge ??
@@ -583,7 +583,7 @@ async function loadStore() {
       );
     }
 
-    if (business.promo_expires_at && Date.now() >= Date.parse(business.promo_expires_at)) business.promo_active = false;
+    if (business.promo_rule_type === "fixed_price" && business.promo_expires_at && Date.now() >= Date.parse(business.promo_expires_at)) business.promo_active = false;
 
     document.documentElement.dataset.storeTheme =
       String(business?.slug || "")
