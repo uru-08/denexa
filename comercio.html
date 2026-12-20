@@ -898,6 +898,7 @@
               <select id="dailyPromoRuleType">
                 <option value="announcement">Solo anuncio</option>
                 <option value="percent">Descuento autom&aacute;tico (%)</option>
+                <option value="fixed_price">Precio especial por categor&iacute;a</option>
                 <option value="gift">Producto de regalo</option>
               </select>
               <small>Las promociones autom&aacute;ticas modifican el precio o agregan el regalo al carrito.</small>
@@ -918,6 +919,13 @@
                   Elegir categor&iacute;a / producto
                   <select id="promoTargetId"></select>
                   <small id="promoTargetHelp">Elegí una categoría o un producto.</small>
+                </label>
+              </div>
+
+              <div id="promoCategoryPriceFields" class="promo-rule-grid" hidden>
+                <label>Precio especial por unidad
+                  <input id="promoCategoryPrice" type="number" min="0" step="0.01" placeholder="Ej.: 300">
+                  <small>Todos los productos de la categoría tienen este precio base. Los extras se cobran aparte.</small>
                 </label>
               </div>
 
@@ -2029,7 +2037,7 @@
   <div id="toast" class="toast" aria-live="polite"></div>
 
   <script src="js/config.js?v=30"></script>
-  <script src="js/comercio.js?v=136"></script>
+  <script src="js/comercio.js?v=137"></script>
 
 </body>
 </html>
