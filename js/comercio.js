@@ -2417,6 +2417,14 @@ function updatePromoRuleFields() {
     type !== "percent";
   promoGiftFields.hidden =
     type !== "gift";
+  document.getElementById("promoCategoryPriceFields").hidden = type !== "fixed_price";
+  if (type === "fixed_price" && promoTargetType.value !== "category") {
+    promoTargetType.value = "category";
+    refreshPromoTargetOptions();
+  }
+  Array.from(promoTargetType.options).forEach(option => {
+    option.disabled = type === "fixed_price" && option.value !== "category";
+  });
 }
 
 function updateDailyPromoUI() {
@@ -2446,6 +2454,10 @@ function updateDailyPromoUI() {
     const gift=promoRewardProductId.selectedOptions?.[0]?.textContent?.trim() || "regalo";
     text += ` · Cada ${Number(promoTriggerQty.value||1)} = ${Number(promoRewardQty.value||1)} ${gift} GRATIS`;
   }
+  if (dailyPromoRuleType.value === "fixed_price") {
+    const price = document.getElementById("promoCategoryPrice").value;
+    if (price !== "") text += ` · ${Number(price)} por unidad`;
+  }
   dailyPromoPreviewText.textContent=text;
   updatePromoRuleFields();
 }
@@ -2461,7 +2473,8 @@ async function fillDailyPromoForm() {
   dailyPromoRuleType.value=selectedBusiness.promo_rule_type || "announcement";
   promoTargetType.value=selectedBusiness.promo_target_type || "category";
   promoDiscountPercent.value=Number(selectedBusiness.promo_discount_percent || 15);
-  promoGiftFixedPrice.value=selectedBusiness.promo_fixed_price ?? "";
+  promoGiftFixedPrice.value=selectedBusiness.promo_rule_type === "gift" ? (selectedBusiness.promo_fixed_price ?? "") : "";
+  document.getElementById("promoCategoryPrice").value=selectedBusiness.promo_rule_type === "fixed_price" ? (selectedBusiness.promo_fixed_price ?? "") : "";
   promoTriggerQty.value=Number(selectedBusiness.promo_trigger_qty || 2);
   promoRewardQty.value=Number(selectedBusiness.promo_reward_qty || 1);
   promoRepeat.checked=selectedBusiness.promo_repeat !== false;
@@ -2484,6 +2497,14 @@ async function fillDailyPromoForm() {
 }
 
 async function saveDailyPromoRPC(payload) {
+  if (payload.ruleType === "fixed_price") {
+    const responseText = await requestText(`${SUPABASE_REST}/rpc/set_category_fixed_daily_promo`, {
+      method:"POST", headers:merchantHeaders({Prefer:"return=representation"}),
+      body:JSON.stringify({p_business_id:Number(selectedBusiness.id),p_active:payload.active,p_badge:payload.badge || null,p_title:payload.title || null,p_text:payload.text || null,p_category_id:payload.targetId,p_price:payload.fixedPrice})
+    });
+    const data=responseText.trim()?JSON.parse(responseText):null;
+    return Array.isArray(data)?data[0]||null:data;
+  }
   const responseText=await requestText(
     `${SUPABASE_REST}/rpc/set_business_daily_promo_with_products`,
     {
@@ -2534,7 +2555,7 @@ async function saveDailyPromo() {
     triggerQty:ruleType==="gift"?Math.max(1,Number(promoTriggerQty.value||1)):null,
     rewardProductId:ruleType==="gift"&&promoRewardProductId.value?Number(promoRewardProductId.value):null,
     rewardQty:ruleType==="gift"?Math.max(1,Number(promoRewardQty.value||1)):null,
-    fixedPrice:ruleType==="gift" && promoGiftFixedPrice.value.trim()!=="" ? Number(promoGiftFixedPrice.value) : null,
+    fixedPrice:ruleType==="fixed_price" ? (document.getElementById("promoCategoryPrice").value.trim()!=="" ? Number(document.getElementById("promoCategoryPrice").value) : null) : ruleType==="gift" && promoGiftFixedPrice.value.trim()!=="" ? Number(promoGiftFixedPrice.value) : null,
     repeat:Boolean(promoRepeat.checked)
   };
 
@@ -2549,6 +2570,10 @@ async function saveDailyPromo() {
   }
   if (payload.active && ruleType==="percent" && (payload.discountPercent<1 || payload.discountPercent>100)) {
     dailyPromoMessage.textContent="El descuento debe estar entre 1% y 100%.";
+    return;
+  }
+  if (payload.active && ruleType==="fixed_price" && (payload.targetType!=="category" || payload.fixedPrice===null)) {
+    dailyPromoMessage.textContent="Elegí una categoría e ingresá el precio especial.";
     return;
   }
   if (payload.fixedPrice !== null && (!Number.isFinite(payload.fixedPrice) || payload.fixedPrice < 0)) {
@@ -2587,7 +2612,7 @@ async function saveDailyPromo() {
 
 [
   dailyPromoBadge,dailyPromoTitle,dailyPromoText,dailyPromoRuleType,
-  promoGiftFixedPrice,promoDiscountPercent,promoTriggerQty,promoRewardQty,promoRewardProductId
+  document.getElementById("promoCategoryPrice"),promoGiftFixedPrice,promoDiscountPercent,promoTriggerQty,promoRewardQty,promoRewardProductId
 ].filter(Boolean).forEach(field=>{
   field.addEventListener("input",updateDailyPromoUI);
   field.addEventListener("change",updateDailyPromoUI);
