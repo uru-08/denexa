@@ -2466,7 +2466,7 @@ async function fillDailyPromoForm() {
   if (!selectedBusiness) return;
 
   const defaults=promoDefaults();
-  dailyPromoActive.checked=selectedBusiness.promo_active === true;
+  dailyPromoActive.checked=selectedBusiness.promo_active === true && !(selectedBusiness.promo_rule_type === "fixed_price" && selectedBusiness.promo_expires_at && Date.now() >= Date.parse(selectedBusiness.promo_expires_at));
   dailyPromoBadge.value=selectedBusiness.promo_badge || defaults.badge;
   dailyPromoTitle.value=selectedBusiness.promo_title || defaults.title;
   dailyPromoText.value=selectedBusiness.promo_text || defaults.text;
