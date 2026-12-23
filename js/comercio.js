@@ -2418,12 +2418,12 @@ function updatePromoRuleFields() {
   promoGiftFields.hidden =
     type !== "gift";
   document.getElementById("promoCategoryPriceFields").hidden = type !== "fixed_price";
-  if (type === "fixed_price" && promoTargetType.value !== "category") {
+  if (type === "fixed_price" && promoTargetType.value === "products") {
     promoTargetType.value = "category";
     refreshPromoTargetOptions();
   }
   Array.from(promoTargetType.options).forEach(option => {
-    option.disabled = type === "fixed_price" && option.value !== "category";
+    option.disabled = type === "fixed_price" && option.value === "products";
   });
 }
 
@@ -2497,6 +2497,14 @@ async function fillDailyPromoForm() {
 }
 
 async function saveDailyPromoRPC(payload) {
+  if (payload.ruleType === "fixed_price" && payload.targetType === "product") {
+    const responseText = await requestText(`${SUPABASE_REST}/rpc/set_product_fixed_daily_promo`, {
+      method:"POST", headers:merchantHeaders({Prefer:"return=representation"}),
+      body:JSON.stringify({p_business_id:Number(selectedBusiness.id),p_active:payload.active,p_badge:payload.badge || null,p_title:payload.title || null,p_text:payload.text || null,p_product_id:payload.targetId,p_price:payload.fixedPrice})
+    });
+    const data=responseText.trim()?JSON.parse(responseText):null;
+    return Array.isArray(data)?data[0]||null:data;
+  }
   if (payload.ruleType === "fixed_price") {
     const responseText = await requestText(`${SUPABASE_REST}/rpc/set_category_fixed_daily_promo`, {
       method:"POST", headers:merchantHeaders({Prefer:"return=representation"}),
@@ -2572,8 +2580,8 @@ async function saveDailyPromo() {
     dailyPromoMessage.textContent="El descuento debe estar entre 1% y 100%.";
     return;
   }
-  if (payload.active && ruleType==="fixed_price" && (payload.targetType!=="category" || payload.fixedPrice===null)) {
-    dailyPromoMessage.textContent="Elegí una categoría e ingresá el precio especial.";
+  if (payload.active && ruleType==="fixed_price" && (!["category","product"].includes(payload.targetType) || payload.fixedPrice===null)) {
+    dailyPromoMessage.textContent="Elegí una categoría o un producto e ingresá el precio especial.";
     return;
   }
   if (payload.fixedPrice !== null && (!Number.isFinite(payload.fixedPrice) || payload.fixedPrice < 0)) {
